@@ -1,0 +1,19 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title>Exercici 3.3</title>
+<script type="text/javascript"> 
+    const cadena = prompt("Introduce una cadena de texto:");
+    const vocals = ['A','E','I','O','U'];
+
+    let contador = 0
+    cadena.toUpperCase().split("").forEach( (element) => {
+            if (vocals.includes(element)) contador++;
+    })
+
+    document.write("Número de Vocales: " + contador + ".");
+</script>
+	</head>
+	<body>
+	</body>
+</html>

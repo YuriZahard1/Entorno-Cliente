@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.0/css/bootstrap.min.css"
+      integrity="sha384-9gVQ4dYFwwWSjIDZnLEWnxCjeSWFphJiwGPXr1jddIhOegiu1FwO5qRGvFXOdJZ4"
+      crossorigin="anonymous"
+    />
+    <script>
+      window.onload = function () {
+        let vaciarCarro = document
+          .querySelector("#boton-vaciar")
+          .addEventListener("click", (e) => {
+            vaciar();
+          });
+        // Variables
+        const baseDeDatos = [
+          {
+            id: 1,
+            nombre: "Patata",
+            precio: 1,
+            imagen: "patata.jpg",
+          },
+          {
+            id: 2,
+            nombre: "Cebolla",
+            precio: 1.2,
+            imagen: "cebolla.jpg",
+          },
+          {
+            id: 3,
+            nombre: "Calabacin",
+            precio: 2.1,
+            imagen: "calabacin.jpg",
+          },
+          {
+            id: 4,
+            nombre: "Fresas",
+            precio: 0.6,
+            imagen: "fresas.jpg",
+          },
+        ];
+
+        const divisa = "€";
+        const DOMitems = document.querySelector("#items");
+
+        // Funciones
+
+        /**
+         * Dibuja todos los productos a partir de la base de datos. No confundir con el carrito
+         */
+        function renderizarProductos() {
+          baseDeDatos.forEach((info) => {
+            // Estructura
+            const miNodo = document.createElement("div");
+            miNodo.classList.add("card", "col-sm-4");
+            // Body
+            const miNodoCardBody = document.createElement("div");
+            miNodoCardBody.classList.add("card-body");
+            // Titulo
+            const miNodoTitle = document.createElement("h5");
+            miNodoTitle.classList.add("card-title");
+            miNodoTitle.textContent = info.nombre;
+            // Imagen
+            const miNodoImagen = document.createElement("img");
+            miNodoImagen.classList.add("img-fluid");
+            miNodoImagen.setAttribute("src", info.imagen);
+            // Precio
+            const miNodoPrecio = document.createElement("p");
+            miNodoPrecio.classList.add("card-text");
+            miNodoPrecio.textContent = `${info.precio}${divisa}`;
+            // Boton
+            const miNodoBoton = document.createElement("button");
+            miNodoBoton.classList.add("btn", "btn-primary");
+            miNodoBoton.textContent = "+";
+            miNodoBoton.setAttribute("marcador", info.id);
+            miNodoBoton.addEventListener("click", anyadirProductoAlCarrito);
+
+            const miNodoBoton2 = document.createElement("button");
+            miNodoBoton2.classList.add("btn", "btn-secondary");
+            miNodoBoton2.textContent = "-";
+            miNodoBoton2.setAttribute("marcador", info.id);
+            miNodoBoton2.addEventListener("click", quitarProductoAlCarrito);
+            // Insertamos
+            miNodoCardBody.appendChild(miNodoImagen);
+            miNodoCardBody.appendChild(miNodoTitle);
+            miNodoCardBody.appendChild(miNodoPrecio);
+            miNodoCardBody.appendChild(miNodoBoton);
+            miNodoCardBody.appendChild(miNodoBoton2);
+            miNodo.appendChild(miNodoCardBody);
+            DOMitems.appendChild(miNodo);
+          });
+        }
+
+        // Inicio
+        renderizarProductos();
+      };
+
+      function quitarProductoAlCarrito(evento) {
+        const boton = evento.target;
+        const tarjeta = boton.closest(".card-body");
+        const id = boton.getAttribute("marcador");
+        const nombre = tarjeta.querySelector(".card-title").textContent;
+        const precio = parseFloat(
+          tarjeta.querySelector(".card-text").textContent,
+        );
+
+        // 3. Apuntamos al <ul> del carrito y al <span> del total
+        const carrito = document.getElementById("carrito");
+        const totalSpan = document.getElementById("total");
+
+        // 4. Buscamos si ya existe un <li> con ese mismo producto (usando un atributo data-id)
+        let itemExistente = carrito.querySelector(`li[data-id="${id}"]`);
+
+        if (itemExistente) {
+          // SI YA EXISTE: Restamos 1 a las unidades que ya tenía guardadas
+          let unidades =
+            parseInt(itemExistente.getAttribute("data-unidades")) - 1;
+          if (unidades > 0) {
+            // Si aún queda 1 o más, actualizamos el atributo y el texto
+            itemExistente.setAttribute("data-unidades", unidades);
+            itemExistente.textContent = `${unidades} x ${nombre} - ${(precio * unidades).toFixed(2)}€`;
+            let totalActual = parseFloat(totalSpan.textContent) || 0;
+            totalSpan.textContent = (totalActual - precio).toFixed(2);
+          } else {
+            // Si llega a 0, borramos la línea del carrito
+            itemExistente.remove();
+            let totalActual = parseFloat(totalSpan.textContent) || 0;
+            totalSpan.textContent = (totalActual - precio).toFixed(2);
+          }
+        }
+
+        // 5. Actualizamos el total sumando el precio de este producto al total actual
+      }
+
+      function vaciar() {
+        let carro = document.querySelector("ul");
+        carro.innerHTML = "";
+
+        const totalSpan = document.getElementById("total");
+        totalSpan.textContent = "0.00";
+      }
+
+      function anyadirProductoAlCarrito(evento) {
+        // 1. Obtenemos el botón pulsado y la tarjeta (card-body) donde está el producto
+        const boton = evento.target;
+        const tarjeta = boton.closest(".card-body");
+
+        // 2. Leemos el nombre, precio e ID directamente desde el HTML de esa tarjeta
+        const id = boton.getAttribute("marcador");
+        const nombre = tarjeta.querySelector(".card-title").textContent;
+        const precio = parseFloat(
+          tarjeta.querySelector(".card-text").textContent,
+        );
+
+        // 3. Apuntamos al <ul> del carrito y al <span> del total
+        const carrito = document.getElementById("carrito");
+        const totalSpan = document.getElementById("total");
+
+        // 4. Buscamos si ya existe un <li> con ese mismo producto (usando un atributo data-id)
+        let itemExistente = carrito.querySelector(`li[data-id="${id}"]`);
+
+        if (itemExistente) {
+          // SI YA EXISTE: Sumamos 1 a las unidades que ya tenía guardadas
+          let unidades =
+            parseInt(itemExistente.getAttribute("data-unidades")) + 1;
+          itemExistente.setAttribute("data-unidades", unidades);
+          itemExistente.textContent = `${unidades} x ${nombre} - ${(precio * unidades).toFixed(2)}€`;
+        } else {
+          // SI NO EXISTE: Creamos un nuevo <li> y lo añadimos al <ul>
+          const nuevoLi = document.createElement("li");
+          nuevoLi.classList.add("list-group-item", "text-right", "mx-2");
+          nuevoLi.setAttribute("data-id", id);
+          nuevoLi.setAttribute("data-unidades", 1);
+          nuevoLi.textContent = `1 x ${nombre} - ${precio.toFixed(2)}€`;
+
+          carrito.appendChild(nuevoLi);
+        }
+
+        // 5. Actualizamos el total sumando el precio de este producto al total actual
+        let totalActual = parseFloat(totalSpan.textContent) || 0;
+        totalSpan.textContent = (totalActual + precio).toFixed(2);
+      }
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div id="items" class="col-sm-8 row"></div>
+        <!-- Carrito -->
+        <div class="col-sm-4">
+          <h2>Carrito</h2>
+          <!-- Elementos del carrito -->
+          <ul id="carrito" class="list-group"></ul>
+          <hr />
+          <!-- Precio total -->
+          <p class="text-right">Total: <span id="total"></span>&euro;</p>
+          <button id="boton-vaciar" class="btn btn-danger">Vaciar</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

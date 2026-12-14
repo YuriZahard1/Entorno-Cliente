@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+    let moverRaton = 0;
+    window.addEventListener('load', () => {
+      document.getElementById("coordiv").addEventListener('mousemove', () => {
+        moverRaton++;
+        document.getElementById("demo").innerHTML = "Moviendo el raton por la caja : " + moverRaton; })
+
+      document.getElementById("coordiv").addEventListener('mouseout', () => {
+        moverRaton=0
+        document.getElementById("demo").innerHTML = ""; })
+    })
+
+</script>
+</head>
+<body style="margin:0px;">
+
+<div id="coordiv" style="width:199px;height:99px;border:1px solid"></div>
+
+<p id="demo"></p>
+
+</body>
+</html>

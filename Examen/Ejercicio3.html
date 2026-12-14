@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ejercicio 3</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <style>
+      .flecha,
+      .eliminar {
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      window.onload = () => {
+        const origen = document.getElementById("origen");
+        const destinacion = document.getElementById("destino");
+
+        destinacion.addEventListener("click", (e) => {
+          if (e.target.className === "eliminar") {
+            e.preventDefault();
+            e.target.closest("li").remove();
+          }
+        });
+        origen.addEventListener("click", (e) => {
+          let newOption = e.target.closest("li").cloneNode(true);
+          destinacion.appendChild(newOption);
+          const a = Array.from(destinacion.querySelectorAll("span"));
+          a.forEach((element) => {
+            element.innerHTML = "x";
+            element.className = "eliminar";
+          });
+        });
+
+        document.getElementById("vaciar").addEventListener("click", (e) => {
+          document.getElementById("destino").innerHTML = "";
+        });
+      };
+    </script>
+  </head>
+  <body>
+    <p>LISTA ORIGEN :</p>
+    <ul id="origen">
+      <li id="ele1">Elemento1 <span class="flecha"> -> </span></li>
+      <li id="ele2">Elemento2 <span class="flecha"> -> </span></li>
+      <li id="ele3">Elemento3 <span class="flecha"> -> </span></li>
+      <li id="ele4">Elemento4 <span class="flecha"> -> </span></li>
+      <li id="ele5">Elemento5 <span class="flecha"> -> </span></li>
+      <li id="ele6">Elemento6 <span class="flecha"> -> </span></li>
+    </ul>
+    <br /><br /><br /><br />
+    <p>LISTA DESTINO :</p>
+    <ul id="destino"></ul>
+    <br /><br /><br /><br />
+    <input type="button" id="vaciar" value="Vaciar" />
+    <br /><br /><br /><br />
+  </body>
+</html>

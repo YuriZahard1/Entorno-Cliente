@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+<HTML>
+<HEAD>
+  <script language="JavaScript">
+    var reloj = 0;
+    var frecuencia = 1000;
+    var Segundos;
+    var tiempoRestante;
+
+    function actualiza() {
+      let ahora = new Date();
+      let ahoraHora = ahora.getHours() < 10 ? "0" + ahora.getHours() : ahora.getHours();
+      let ahoraMinuto = ahora.getMinutes() < 10 ? "0" + ahora.getMinutes() : ahora.getMinutes();
+      let ahoraSegundo = ahora.getSeconds() < 10 ? "0" + ahora.getSeconds() : ahora.getSeconds();
+      let hora = ahoraHora + ":" + ahoraMinuto + ":" + ahoraSegundo;
+      let situa = document.getElementById('capa0');
+      situa.innerHTML = hora;
+      reloj = setTimeout(actualiza, frecuencia);
+    }
+
+    function actualizaCuentaAtras() {
+      let tiempoRestanteHora = tiempoRestante.getHours() < 10 ? "0" + tiempoRestante.getHours() : tiempoRestante.getHours();
+      let tiempoRestanteMinuto = tiempoRestante.getMinutes() < 10 ? "0" + tiempoRestante.getMinutes() : tiempoRestante.getMinutes();
+      let tiempoRestanteSegundo = tiempoRestante.getSeconds() < 10 ? "0" + tiempoRestante.getSeconds() : tiempoRestante.getSeconds();
+      let hora = tiempoRestanteHora + ":" + tiempoRestanteMinuto + ":" + tiempoRestanteSegundo;      
+      let situa = document.getElementById('capa1');
+      situa.innerHTML = hora;      
+      tiempoRestante.setSeconds(tiempoRestante.getSeconds() -1);
+      Segundos--;
+      if (Segundos < 0) {
+        clearTimeout(tempCuentaAtras);
+        situa.innerHTML = "TIEMPO AGOTADO";
+        return 0;
+      }
+      tempCuentaAtras = setTimeout(actualizaCuentaAtras, frecuencia);
+    }
+
+    function cuentaAtras() {
+      var segundos=prompt("Introduzca los segundos de la cuenta atras");
+      Segundos = parseInt(segundos);
+      if (! isNaN(parseInt(Segundos))) {
+        tiempoRestante = new Date(0,0,0,0,0,Segundos);
+        actualizaCuentaAtras();
+      } else {
+        alert("No has introducido un valor válido");
+      }
+    }
+
+  </script>
+  <TITLE>Cronómetro</TITLE>
+</HEAD>
+<BODY onLoad="actualiza(); cuentaAtras();">
+  <div id="capa0"> &nbsp; </div>
+  <div id="capa1"> &nbsp; </div>
+  <br/>
+  <button onclick="clearTimeout(tempCuentaAtras); document.getElementById('continuar').disabled=false;">Parar</button>
+  <button id="continuar" onclick="tempCuentaAtras = setTimeout(actualizaCuentaAtras, frecuencia);document.getElementById('continuar').disabled=true;" disabled="disabled">Continuar</button>
+</BODY>
+</HTML>
+
+

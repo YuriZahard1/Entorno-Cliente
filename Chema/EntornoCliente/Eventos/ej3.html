@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script type="text/javascript">
+        window.addEventListener('load', () => {
+            document.getElementById("browsers").addEventListener('change', function(){
+                alert("Tu navegador preferido es: " + this.value);
+            })
+        })
+    </script>
+</head>
+<body>
+    elige tu navgeador preferido:
+    <select id="browsers">
+        <option value="Google">Google</option>
+        <option value="OperaGX">OperaGX</option>
+        <option value="Firefox">Firefox</option>
+    </select>
+    
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Ejercicio 5</title>
+<script type="text/javascript">
+    // Devuelve un array sin los elementos que coinciden con
+    // el elemento que se pasa como parámetro
+
+    Array.prototype.sense = function(elemento) {
+        var filtrado = [];
+        
+        this.forEach( (element) => {
+            if(element !== elemento) {
+               filtrado.push(element);
+            }
+        })
+
+        return filtrado;
+        }
+
+    var array1 = [1, 2, 3, 4, 5];
+    var filtrado = array1.sense(1);
+    alert(array1);
+    alert(filtrado);
+</script>
+</head>
+<body>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script type="text/javascript">
+      window.onload = function () {
+        document.getElementById("copiar").addEventListener("click", (e) => {
+          meter();
+        });
+
+        const tabla = document.getElementById("employeetable");
+
+        // 1. Delegación para el botón Delete (lo que ya tenías)
+        tabla.addEventListener("click", (e) => {
+          if (e.target.tagName === "A") {
+            e.preventDefault();
+            e.target.closest("tr").remove();
+          }
+        });
+
+        // 2. Delegación para cualquier checkbox dentro de la tabla
+        tabla.addEventListener("change", (e) => {
+          if (e.target.type === "checkbox") {
+            check(e.target);
+          }
+        });
+      };
+
+      function check(checkbox) {
+        // Buscamos la fila (tr) a la que pertenece este checkbox concreto
+        const fila = checkbox.closest("tr");
+
+        // Cogemos las celdas (td) de esa fila:
+        // celdas[0] = checkbox | celdas[1] = name | celdas[2] = email
+        const celdas = fila.querySelectorAll("td");
+        const celdaName = celdas[1];
+        const celdaEmail = celdas[2];
+
+        if (checkbox.checked) {
+          celdaName.style.backgroundColor = "blue"; // Pon el color que quieras
+          celdaEmail.style.backgroundColor = "blue";
+        } else {
+          celdaName.style.backgroundColor = ""; // Vuelve a su color original
+          celdaEmail.style.backgroundColor = "";
+        }
+      }
+
+      function meter() {
+        let list = document
+          .getElementById("employeetable")
+          .getElementsByTagName("tbody")[0];
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        if (name !== "" && email !== "") {
+          // Creamos el elemento tr en lugar de usar += innerHTML para no borrar estados anteriores
+          const nuevaFila = document.createElement("tr");
+          nuevaFila.innerHTML = `
+            <td><input type="checkbox" name="acepto" value="si"></td>
+            <td>${name}</td>
+            <td>${email}</td>
+            <td><a href="#">Delete</a></td>
+    `;
+          list.appendChild(nuevaFila);
+
+          // Limpiar los inputs
+          document.getElementById("name").value = "";
+          document.getElementById("email").value = "";
+        } else {
+          alert("No dejes en blanco");
+        }
+      }
+    </script>
+  </head>
+  <body>
+    name: <input type="text" name="name" id="name" />&nbsp;&nbsp; email:
+    <input type="text" name="email" id="email" /> &nbsp;&nbsp;
+    <button id="copiar" type="button">Anyadir</button>
+    <table id="employeetable" border="1" cellpadding="5" cellspacing="">
+      <tbody>
+        <tr>
+          <th>Check</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>&nbsp;</th>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script type="text/javascript">
+    window.onload = () => {
+      let celdaSeleccionada = null;
+
+      function esPrimo(n) {
+        if (n < 2) {
+          return false;
+        }
+        for (let d = 2; d * d <= n; d++) {
+          if (n % d === 0) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      document.getElementById("CrearTabla").addEventListener("click", () => {
+        let html = "<table border>";
+        let numero = 1;
+
+        for (let i = 0; i < 10; i++) {
+          html += "<tr>";
+          for (let j = 0; j < 10; j++) {
+            if (esPrimo(numero)) {
+              html += "<td style='background-color: yellow'>";
+            } else {
+              html += "<td>";
+            }
+            html += numero;
+            html += "</td>";
+            numero++;
+          }
+          html += "</tr>";
+        }
+
+        html += "</table>";
+        document.getElementById("contenedor").innerHTML = html;
+
+        document.getElementById("EliminarFila").disabled = false;
+        document.getElementById("EliminarColumna").disabled = false;
+      });
+
+      document.getElementById("EliminarFila").addEventListener("click", () => {
+        const filas = document.querySelectorAll("#contenedor tr");
+        const n = parseInt(prompt("¿Qué fila quieres eliminar? (1-" + filas.length + ")"));
+
+        if (n >= 1 && n <= filas.length) {
+          filas[n - 1].remove();
+        } else {
+          alert("Número no válido");
+        }
+      });
+
+      document.getElementById("EliminarColumna").addEventListener("click", () => {
+        const filas = document.querySelectorAll("#contenedor tr");
+        const totalColumnas = filas[0].cells.length;
+        const n = parseInt(prompt("¿Qué columna quieres eliminar? (1-" + totalColumnas + ")"));
+
+        if (n >= 1 && n <= totalColumnas) {
+          for (let i = 0; i < filas.length; i++) {
+            filas[i].deleteCell(n - 1);
+          }
+        } else {
+          alert("Número no válido");
+        }
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <input type="button" id="CrearTabla" value="Crear Tabla">
+  <input type="button" id="EliminarFila" disabled="disabled" value="Eliminar fila">
+  <input type="button" id="EliminarColumna" disabled="disabled" value="Eliminar columna">
+  <div id="contenedor"></div>
+</body>
+
+</html>

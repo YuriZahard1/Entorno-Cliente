@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script type="text/javascript">
+        window.addEventListener('load', () => {
+            document.getElementById("formulario").addEventListener('input', function(){
+                document.getElementById("fname").value += document.getElementById("fname2").value.toUpperCase();
+                document.getElementById("fname2").value = "";
+            })
+
+            document.getElementById("fname").addEventListener('keyup', function(){
+                this.style.background = "blue";
+            })
+            document.getElementById("fname").addEventListener('keydown', function(){
+                this.style.background = "yellow";
+            })
+        })
+
+    </script>
+</head>
+<body>
+    <form action="" method="POST" id=formulario>
+        <label for="nombre">Escribe algo:</label>
+
+        <input type="text" id="fname">
+        <input type="text" id="fname2">
+    </form>    
+</body>
+</html>

@@ -1,0 +1,125 @@
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de desplegables</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f5f5f5;
+        }
+
+        .contenedor {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #btnCopiar {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        #btnVaciar {
+            background-color: #f44336;
+            color: white;
+        }
+
+        #btnMover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+    <script>
+        window.onload = () => {
+            document.getElementById("btnCopiar").addEventListener("click", () => {
+                let desplegable1 = document.getElementById("desplegable1");
+                let desplegable2 = document.getElementById("desplegable2");
+
+                desplegable1.querySelectorAll("option").forEach(element => {
+                    if (element.selected && element.value !== "") {
+                        desplegable2.innerHTML += "<option value='" + element.value + "'>" + element.textContent + "</option>";
+                    }
+                });
+
+            });
+
+            document.getElementById("btnVaciar").addEventListener("click", () => {
+                let desplegable2 = document.getElementById("desplegable2")
+                desplegable2.innerHTML = "";
+
+            });
+
+            document.getElementById("btnMover").addEventListener("click", () => {
+                let desplegable1 = document.getElementById("desplegable1");
+                let desplegable2 = document.getElementById("desplegable2");
+                desplegable2.appendChild(desplegable1.options[desplegable1.selectedIndex]);
+
+            });
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Gestión de opciones</h2>
+
+        <select id="desplegable1">
+            <option value="">Selecciona una opción</option>
+            <option value="opcion1">Opción 1</option>
+            <option value="opcion2">Opción 2</option>
+            <option value="opcion3">Opción 3</option>
+        </select>
+
+        <select id="desplegable2">
+
+        </select>
+
+        <div class="botones">
+            <button type="button" id="btnCopiar">Copiar</button>
+            <button type="button" id="btnVaciar">Vaciar</button>
+            <button type="button" id="btnMover">Mover</button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

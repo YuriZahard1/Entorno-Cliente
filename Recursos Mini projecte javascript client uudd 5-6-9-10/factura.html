@@ -84,11 +84,22 @@
           .getElementById("aProd")
           .addEventListener("click", (e) => {
             pone();
+            mostrar();
           });
         let seleccion = document
           .getElementById("producto")
           .addEventListener("change", function () {
             document.getElementById("precio").value = this.value;
+          });
+        let meterCesta = document
+          .getElementById("cesta")
+          .addEventListener("click", (e) => {
+            ponerEnCesta();
+          });
+        let borrarCesta = document
+          .querySelector(".btn-danger")
+          .addEventListener("click", (e) => {
+            borraCesta();
           });
       };
       function mostrar() {
@@ -102,21 +113,130 @@
         }
       }
       function pone() {
-        let nombre = document.getElementById("producto2").value;
-        let precio = document.getElementById("precio2").value;
+        let inpNombre = document.getElementById("producto2");
+        let inpPrecio = document.getElementById("precio2");
+        let nombre = inpNombre.value;
+        let precio = inpPrecio.value;
         let opcion = document.getElementById("producto");
+        let esNumero = precio !== "" && !isNaN(Number(precio));
         let repite = Array.from(opcion.children).some(
           (opt) => opt.textContent === nombre,
         );
+
+        if (!esNumero) {
+          alert("Por favor, introduce un precio numérico válido.");
+          return;
+        }
         if (!repite && nombre !== "") {
           let newOption = document.createElement("option");
           newOption.value = precio;
           newOption.textContent = nombre;
           opcion.appendChild(newOption);
+          inpNombre.value = "";
+          inpPrecio.value = "";
         } else {
           alert(
             "No puedes dejar el nombre del producto vacio o repetir productos",
           );
+        }
+      }
+
+      function ponerEnCesta() {
+        let selectProducto = document.getElementById("producto");
+        let inpPrecio = document.getElementById("precio");
+        let inpUnidades = document.getElementById("unidades");
+
+        // Apuntamos al tbody de la tabla
+        let tbody = document.querySelector("#tabla tbody");
+
+        // Validar selección de producto
+        if (selectProducto.selectedIndex === 0) {
+          alert("Por favor, selecciona un producto.");
+          return;
+        }
+
+        let nombre =
+          selectProducto.options[selectProducto.selectedIndex].textContent;
+        let precio = parseFloat(inpPrecio.value);
+        let unidades = parseInt(inpUnidades.value);
+
+        // Validar unidades
+        if (isNaN(unidades) || unidades <= 0) {
+          alert("Por favor, introduce una cantidad válida de unidades.");
+          return;
+        }
+
+        // Buscamos si el producto ya está en las filas del tbody
+        let filas = Array.from(tbody.rows);
+        let filaExistente = filas.find(
+          (row) => row.cells[0].textContent.trim() === nombre.trim(),
+        );
+
+        if (filaExistente) {
+          // SI YA EXISTE: Sumamos las unidades y recalculamos el importe
+          let unidadesActuales = parseInt(filaExistente.cells[2].textContent);
+          let nuevasUnidades = unidadesActuales + unidades;
+          let nuevoImporte = nuevasUnidades * precio;
+
+          filaExistente.cells[2].textContent = nuevasUnidades;
+          filaExistente.cells[3].textContent = nuevoImporte.toFixed(2);
+        } else {
+          // SI NO EXISTE: Creamos la fila y la añadimos AL FINAL del tbody con appendChild
+          let nuevaFila = document.createElement("tr");
+          let importe = precio * unidades;
+
+          nuevaFila.innerHTML = `
+              <td>${nombre}</td>
+              <td>${precio.toFixed(2)}</td>
+              <td>${unidades}</td>
+              <td align="right">${importe.toFixed(2)}</td>
+              <td style="width: 15px"><span onclick="borrarFila(this)" style="color: red; cursor: pointer; font-weight: bold;">X</span></td>
+            `;
+
+          // appendChild añade la fila siempre al final de las filas existentes en tbody
+          tbody.appendChild(nuevaFila);
+        }
+
+        calcularTotal();
+
+        // Limpiar inputs
+        selectProducto.selectedIndex = 0;
+        inpPrecio.value = "";
+        inpUnidades.value = "";
+      }
+      function borrarFila(boton) {
+        let fila = boton.closest("tr");
+        fila.remove();
+
+        calcularTotal();
+      }
+
+      function borraCesta() {
+        let tbody = document.querySelector("#tabla tbody");
+        tbody.innerHTML = ""; // Elimina solo las filas dentro del tbody
+
+        // Recalcula el total a 0.00
+        calcularTotal();
+      }
+      function calcularTotal() {
+        let tbody = document.querySelector("#tabla tbody");
+        let total = 0;
+
+        // Recorremos cada fila del tbody y sumamos su importe
+        Array.from(tbody.rows).forEach((row) => {
+          // La celda de importe es la posición 3 (0:Nombre, 1:Precio, 2:Unidades, 3:Importe)
+          let importeTexto = parseFloat(row.cells[3].textContent);
+
+          if (!isNaN(importeTexto)) {
+            total += importeTexto;
+          }
+        });
+
+        // Apuntamos a la celda de Total en el tfoot (segunda fila o última celda de tfoot)
+        // En tu HTML la celda con "0.00" es tfoot.rows[0].cells[3]
+        let tfoot = document.getElementById("tfoot");
+        if (tfoot.rows.length > 0) {
+          tfoot.rows[0].cells[3].textContent = total.toFixed(2);
         }
       }
     </script>
@@ -154,8 +274,10 @@
         </select>
         <input type="text" disabled="disabled" id="precio" />
         <input type="text" id="unidades" />
-        <input type="text" id="importe" />
-        <button class="verde" type="button">Añadir a la cesta</button>
+        <input type="text" disabled="disabled" id="importe" />
+        <button id="cesta" class="verde" type="button">
+          Añadir a la cesta
+        </button>
       </div>
       <hr />
       <div class="container">
@@ -182,7 +304,9 @@
             </tfoot>
           </table>
           <div class="form-group">
-            <button type="button" class="btn btn-danger">Borrar cesta</button>
+            <button type="button" id="borrarCesta" class="btn btn-danger">
+              Borrar cesta
+            </button>
           </div>
         </div>
       </div>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ejercicio 4</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 2rem;
+      }
+      .campo {
+        margin-bottom: 1rem;
+      }
+      input[type="text"] {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: all 0.3s;
+      }
+      .btn-inactivo {
+        background-color: #cccccc;
+        color: #666666;
+        cursor: not-allowed;
+      }
+      .btn-activo {
+        background-color: #28a745;
+        color: white;
+        cursor: pointer;
+      }
+      .btn-cargando {
+        background-color: #ffc107;
+        color: #333333;
+        cursor: wait;
+      }
+    </style>
+    <script>
+      window.onload = () => {
+        let check = document.getElementById("checkTerminos");
+        let boton = document.getElementById("btnEnviar");
+        check.addEventListener("click", () => {
+          if (check.checked) {
+            boton.disabled = false;
+            boton.className = "btn btn-activo";
+          } else {
+            boton.disabled = true;
+            boton.className = "btn btn-inactivo";
+          }
+        });
+        boton.addEventListener("click", () => {
+          boton.className = "btn btn-cargando";
+          boton.innerHTML = "Enviando…";
+        });
+      };
+    </script>
+  </head>
+  <body>
+    <div class="campo">
+      <label for="inputNombre">Nombre (mínimo 3 letras):</label><br />
+      <input type="text" id="inputNombre" placeholder="Tu nombre..." />
+    </div>
+
+    <div class="campo">
+      <label>
+        <input type="checkbox" id="checkTerminos" /> Acepto los términos y
+        condiciones
+      </label>
+    </div>
+
+    <button id="btnEnviar" class="btn btn-inactivo" disabled>Continuar</button>
+  </body>
+</html>

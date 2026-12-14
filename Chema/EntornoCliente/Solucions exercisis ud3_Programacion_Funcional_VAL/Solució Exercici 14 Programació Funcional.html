@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Exercici 3.14</title>
+<script type="text/javascript">
+
+
+const votos = ['JS', 'Python', 'JS', 'JS', 'Rust', 'Python'];
+const conteoVotos = {};
+
+[... new Set(votos)].forEach( lenguaje => { 
+  conteoVotos[lenguaje] = votos.filter( elemento => elemento === lenguaje ).reduce( (total) => total += 1 , 0);
+})
+
+const conteoVotos2 = [...new Set(votos)].reduce((acumulador, lenguaje) => {
+  acumulador[lenguaje] = votos.filter(elemento => elemento === lenguaje).length;
+  return acumulador;
+}, {});
+
+
+const conteoVotos3 = votos.reduce( (acumulador, lenguaje) => ({ ...acumulador, [lenguaje]: (acumulador[lenguaje] || 0) + 1 }), {});
+
+console.log(conteoVotos); 
+console.log(conteoVotos2); 
+console.log(conteoVotos3); 
+
+</script>
+
+</head>
+<body>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script type="text/javascript">
+        window.addEventListener('load', () => {
+            document.getElementById("formulario").addEventListener('submit', function(){
+                let sumbitConfirm = confirm("Quieres enviar el formulario ?");
+
+                if(!sumbitConfirm){
+                    event.preventDefault();
+                }
+            })
+            document.getElementById("formulario").addEventListener('reset', function(){
+                let resetConfirm = confirm("Quieres Resetear el formulario ?");
+
+                if(!resetConfirm){
+                    event.preventDefault();
+                }
+            })
+        })
+        
+
+    </script>
+</head>
+<body>
+    <form action="https://www.marca.com" method="POST" id=formulario>
+        <label for="nombre">Escribe algo:</label>
+        <input type="submit" value="">
+        <input type="reset">
+    </form>    
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UFT-8" />
+		<title>Exercici 3.4</title>
+
+
+
+
+
+
+<script>
+        //PEDIMOS LOS DATOS POR TECLADO
+        var ano = Number(prompt("Año:"));
+        var mes = Number(prompt("Mes"));
+        var dia = Number(prompt("Día"));
+
+        mes--;  //Restamos 1 para colocar el mes exacto en el objeto Date.
+        var fecha = new Date(ano, mes, dia);   //Crea objeto fecha de la fecha introducida.
+
+        
+		document.write("Fecha Actual: ");
+        if (fecha.getDate() < 10) { //Añadir un cero cuando el dia es menor que diez.
+            document.write("0" + fecha.getDate());
+        } else {
+            document.write(fecha.getDate());
+        }
+        document.write("/");
+        if (fecha.getMonth() < 9) {    //Añadir un cero cuando el mes es menor que 9+1.
+            document.write("0" + (fecha.getMonth() + 1)); //Para mostrar el mes sumarle 1.
+        } else {
+            document.write(fecha.getMonth() + 1);   //Sumamos 1 para que ponga el mes correcto.
+        }
+        document.write("/" + fecha.getFullYear() + ".<br>");
+
+        var i,j;
+        var plazo = 30; //Variable para sacar 30, 60 y 90.
+
+        for (i = 0; i < 3; i++) {   //Bucle para las otras tres fechas.
+            
+		document.write("Fecha a " + plazo * (i+1) + " días: ");
+		fecha.setDate(fecha.getDate() + plazo); 
+            
+			if (fecha.getDate() < 10) { //Poner un cero delante en los dias menores de 10.
+                
+				document.write("0" + fecha.getDate());
+            } else {
+                
+				document.write(fecha.getDate());
+            }
+            document.write("/");
+            
+			if (fecha.getMonth() < 9) {    //Poner un cero delante a los meses menores de 9+1;
+                
+				document.write("0" + (fecha.getMonth() + 1));   //Sumamos 1 para que ponga el mes correcto.
+            } else {
+                
+				document.write(fecha.getMonth() + 1);
+            }
+            
+			document.write("/" + fecha.getFullYear() + ".<br>");
+        }
+</script>
+
+
+
+
+	</head>
+	<body>
+	</body>
+</html>

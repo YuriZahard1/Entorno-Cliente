@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title></title>
+		<script type="text/javascript">
+			window.onload = () => {
+				
+				const eliminarFila = () => {
+					Array.from(document.links).forEach(element => {
+						element.addEventListener("click", function() {
+							event.preventDefault();
+							this.closest("tr").remove();
+						})
+					})
+				}
+				
+				document.getElementById("addEmpButton").addEventListener("click", () => {
+					const nombre = document.getElementById("name").value;
+					const email = document.getElementById("email").value;
+					const salario = document.getElementById("salary").value;
+					const tabla = document.getElementById("employeetable");
+
+					tabla.firstElementChild.innerHTML += "<tr><td>" + nombre + "</td><td>" + email + "</td><td>" + salario +"<td><a href='#'>Delete</a></td></tr>";
+
+					eliminarFila();
+				});
+				
+				eliminarFila();
+			}
+        </script>>
+	</head>
+	<body>		
+		<center>
+			<br> <br>  Agregar nuevo empleado <br><br> name: <input type="text"
+				name="name" id="name"/>&nbsp;&nbsp; email: <input type="text" name="email" id="email" />
+				&nbsp;&nbsp; 	salary: <input type="text" name="salary" id="salary" value=""/> <br> <br>
+				<button id="addEmpButton">Submit</button>
+			<br> <br>
+			<hr>
+			<br> <br>
+			
+			<table id="employeetable" border="1" cellpadding="5" cellspacing="">
+				<tbody>
+					<tr>
+						<th>Name</th>
+						<th>Email</th>
+						<th>Salary</th>
+						<th>&nbsp;</th>
+					</tr>
+					<tr>
+						<td>Tom</td>
+						<td>[email protected].com</td>
+						<td>5000</td>
+						<td><a href="#">Delete</a></td>
+					</tr>
+					<tr>
+						<td>Jerry</td>
+						<td>[email protected].com</td>
+						<td>8000</td>
+						<td><a href="#">Delete</a></td>
+					</tr>
+					<tr>
+						<td>Bob</td>
+						<td>[email protected].com</td>
+						<td>10000</td>
+						<td><a href="#">Delete</a></td>
+					</tr>
+				</tbody>
+			</table>
+		</center>
+	</body>
+</html>
+
+

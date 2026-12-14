@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <title>Solució Exercici 2</title>
+    <script type="text/javascript">
+
+class Animal {
+
+  #nombre;
+  #especie;
+  #numPatas;
+  #cola;
+    
+  constructor(nombre, especie, numPatas, cola) {
+    this.#nombre = nombre;
+    this.#especie = especie;
+    this.#numPatas = numPatas;
+    this.#cola = cola;
+  }
+
+  /*getters
+   *--------------------------------------------------------
+   *Ninguno de estos getters deben ir 
+   *en las otras clases que extiendan de Animal
+  */
+  getNombre = () => this.#nombre;
+  getEspecie = () => this.#especie;
+  getPatas = () => this.#numPatas;
+  getCola = () => this.#cola;
+   /*--------------------------------------------------------*/
+
+  /*setters
+   *--------------------------------------------------------
+   *Ninguno de estos setters deben ir 
+   *en las otras clases que extiendan de Animal
+   *NÓTESE que los setters podrían requerir controles especiales
+   *según su naturaleza. Como controlar el tipo de dato recibido
+   *y cambiar el estado del objeto, sumando, restando, etc.
+  */
+    setNombre = nombre => this.#nombre = nombre;
+    setEspecie = especie => this.#especie = especie;
+    setPatas = patas => this.#numPatas = patas;
+    setCola = cola => this.#cola = cola;
+}
+
+
+
+
+
+class Vaca extends Animal {
+
+  #litros;
+
+  constructor(nombre, especie, numPatas, cola, litros) {
+    super(nombre, especie, numPatas, cola);
+
+    /*propiedad particular de Vaca*/
+    this.#litros = litros;
+  }
+
+
+  getMilk = cantidad => {
+    var msgInfo = '';
+    if (isNaN(cantidad) || cantidad <= 0) {
+      msgInfo = 'El dato "' + cantidad + '" no es válido<br/>';
+    } else {
+      var intControl = this.#litros - cantidad;
+      if (intControl > 0) {
+        msgInfo = this.getNombre() + ' tenia ' + this.#litros + ' litros \nSe ordeñaron ' + cantidad + ' y le quedan ' + intControl + "<br/>";
+        this.litros = intControl;
+      } else {
+        msgInfo = this.getNombre() + ' tiene ' + this.#litros + ' litros y estás pidiendo ¡' + cantidad + '! \nNo es posible!<br/>';
+      }
+    }
+    document.write(msgInfo);
+  }
+}
+
+
+
+
+
+class Tigre extends Animal {
+
+  #victimas;
+
+  constructor(nombre, especie, numPatas, cola, victimas) {
+    super(nombre, especie, numPatas, cola);
+    /*propiedad particulares de Tigre*/
+    this.#victimas = victimas;
+  }
+
+  //getter y setter de propiedad propia de Tigre
+  getVictimas = () => this.#victimas;
+  setVicimas = victimas => this.#victimas = victimas;
+
+  cazar = cantidad => {
+    var msgInfo = '';
+    if (isNaN(cantidad) || cantidad <= 0) {
+      msgInfo = 'El dato "' + cantidad + '" no es válido<br/>';
+    } else {
+      var intControl = this.#victimas + cantidad;
+      this.#victimas = intControl;
+      msgInfo = `${this.getNombre()} acaba de cazar ${cantidad}  víctima(s).\nAhora tiene ${intControl}<br/>`;
+    }
+    document.write(msgInfo);
+  }
+}
+
+
+
+
+
+
+/*VACA*/
+let objVaca = new Vaca('Milex', 'Mamífero', 4, true, 10);
+
+//console.log(objVaca);
+//objVaca.getMilk(4);
+
+/*Probamos un setter y getter NÓTESE QUE  SON DE LA CLASE Animal*/
+//objVaca.setNombre('Nueva Milex');
+//document.write('Ahora el objeto se llama ' + objVaca.getNombre() + "<br/>");
+
+/*Probamos algunos controles del ordeñado*/
+//objVaca.getMilk(-40);
+//objVaca.getMilk('a');
+
+let objAnimal = new Animal()
+objAnimal = objVaca
+alert(objAnimal.getNombre());
+alert(objAnimal.getMilk(2))
+
+
+
+/*TIGRE*/
+//let objTigre = new Tigre('TigerHunter', 'Salvaje', 4, true, 30, 8);
+
+/*Veamos el objeto*/
+//console.log(objTigre);
+
+/*BENEFICIOS DE LA HERENCIA:
+ *Podemos usar métodos de la clase Animal y de la clase Tigre
+ */
+//document.write('Me llamo: ' + objTigre.getNombre() + ' y tengo: ' + objTigre.getVictimas() + ' victimas<br/>');
+
+/*El método cazar acumula víctimas*/
+//objTigre.cazar(3);
+//objTigre.cazar(0);
+
+/*Modificamos el Tigre, y lo vemos ya viejo :)*/
+//objTigre.setNombre('TigerHunter ya viejo');
+//objTigre.setPatas(3);
+//objTigre.setCola(false);
+
+//console.log(objTigre);
+</script>
+</head>
+<body>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>Factura</title>
+    <meta charset="UTF-8">
+    <link href="bootstrap.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 10px;
+            background-color: rgb(255, 255, 255);
+            height: 100%
+        }
+
+        th {
+            background-color: palegreen
+        }
+
+        izd {
+            text-align: right
+        }
+
+        .container {
+            background-color: darkseagreen
+        }
+
+        select,
+        input:hover {
+            background-color: palegreen
+        }
+
+        select,
+        input:active {
+            background-color: darkseagreen
+        }
+
+        tr {
+            line-height: 10px;
+        }
+
+        td .trborrar {
+            text-align: right;
+        }
+
+        .produc {
+            line-height: 20px;
+        }
+
+        .rojo {
+            background-color: maroon;
+            color: white;
+            padding: 5px;
+            border: black 0px solid;
+            font-weight: 600;
+
+        }
+
+        .verde {
+            background-color: seagreen;
+            color: white;
+            font-weight: 600;
+        }
+
+        #alta {
+            position: fixed;
+            background-color: white;
+            top: 25%;
+            left: 50%;
+            padding: 20px;
+            border: black 4px solid;
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <h1><img onclick="mostrar()" src="carrito2.jpg" width="75">Carrito de la compra</h1>
+        <div id="alta">
+            <h1>Alta de articulo : </h1>
+            <p>Producto&nbsp;<input type="text" id="producto2"></p>
+            <p>Precio&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" id="precio2"></p>
+            <p><button class="verde" type="button" id="botonAñadir">Añadir Producto</button></p>
+            <p onclick="mostrar()" style="text-align: right;color:red"><b>X</b></p>
+        </div>
+        <div style="margin:10px">
+            <pre>     Producto                   Precio                    Unidades              Importe</pre>
+            <select name="producto" id="producto">
+                <option selected="selected" value="">Seleccione un producto...</option>
+            </select>
+            <input type="text" id="precio" disabled>
+            <input type="text" id="unidades">
+            <input type="text" id="importe" disabled>
+            <button class="verde" type="button" id="botonCesta">Añadir a la cesta</button>
+        </div>
+        <hr>
+        <div class="container">
+            <div class="row">
+                <table class="table" id="tabla" border="1">
+                    <thead class="thead-dark">
+                        <tr class="thead-dark">
+                            <th class="thead-dark" id="izd">Producto</th>
+                            <th class="thead-dark">Precio</th>
+                            <th class="thead-dark">Unidades</th>
+                            <th class="thead-dark">Importe</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                    <tfoot id="tfoot">
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td>Total</td>
+                            <td align="right">.00</td>
+                            <td style="width:15px"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="form-group">
+                    <button type="button" class="btn btn-danger" id="botonBorrar">Borrar cesta</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+
+        // Muestra y oculta la division de alta de productos
+        function mostrar() {
+            var e = document.getElementById("alta"); //recoge todo el elemento alta
+            if (e.style.display == "block") { //si se ve
+                e.style.display = "none" //que no se vea
+            } else { //si no
+                e.style.display = "block"; //que se vea
+            }
+
+        }
+
+        window.onload = () => {
+            document.getElementById("botonAñadir").addEventListener("click", () => {
+                let producto = document.getElementById("producto2").value;
+                let precio = document.getElementById("precio2").value;
+                let repetido = false
+                let productos = document.getElementById("producto");
+                document.querySelectorAll("option").forEach(element => {
+                    if (element.id == producto) {
+                        alert("este producto ya existe");
+                        repetido = true;
+                    }
+                });
+
+                if (repetido == false) {
+                    productos.innerHTML += "<option value='" + precio + "' id='" + producto + "'>" + producto + "</option>";
+                }
+            });
+
+            document.getElementById("producto").addEventListener("change", () => {
+                let importe = document.getElementById("importe");
+                let precio = document.getElementById("precio");
+                document.querySelectorAll("option").forEach(element => {
+                    if (element.selected) {
+                        precio.value = element.value;
+                    }
+                });
+            });
+
+            document.getElementById("unidades").addEventListener("input", () => {
+                let importe = document.getElementById("importe");
+                let precio = document.getElementById("precio");
+                let unidades = Number(document.getElementById("unidades").value);
+                if (!Number.isNaN(unidades)) {
+                    document.querySelectorAll("option").forEach(element => {
+                        if (element.selected) {
+                            importe.value = element.value * unidades;
+                            document.getElementById("unidades").style.borderColor = "black";
+                        }
+                    });
+                } else {
+                    importe.value = "0";
+                    document.getElementById("unidades").style.borderColor = "red";
+                }
+
+            });
+
+            let total = 0;
+            document.getElementById("botonCesta").addEventListener("click", () => {
+                let tbody = document.getElementById("tabla").firstElementChild.nextElementSibling;
+                let pie = document.getElementById("tfoot");
+                let unidades = Number(document.getElementById("unidades").value);
+                let importe = document.getElementById("importe").value;
+
+                document.querySelectorAll("option").forEach(element => {
+                    if (element.selected) {
+                        if (!document.getElementById("producto").firstElementChild.selected) {
+                            let importeNuevo = Number(element.value) * unidades;
+                            let encontrado = false;
+
+                            tbody.querySelectorAll("tr").forEach(fila => {
+                                if (fila.firstElementChild.textContent == element.id) {
+                                    encontrado = true;
+                                    fila.children[2].textContent = Number(fila.children[2].textContent) + unidades;
+                                    fila.children[3].textContent = Number(fila.children[3].textContent) + importeNuevo;
+                                }
+                            });
+
+                            if (encontrado == false) {
+                                tbody.innerHTML += "<tr><th>" + element.id + "</th><th>" + element.value + "</th><th>" + unidades + "</th><th>" + importeNuevo + "</th><th><img src='x.png' width='25' height='25'></th></tr>";
+                            }
+                            total += importeNuevo;
+                        }
+                    }
+                    pie.innerHTML = "<tr><td></td><td></td><td>Total</td><td align='right'>" + total + ".00</td><td></td></tr>"
+                    eliminarFila();
+                });
+            });
+
+            document.getElementById("botonBorrar").addEventListener("click", () => {
+                let tbody = document.getElementById("tabla").firstElementChild.nextElementSibling;
+                let pie = document.getElementById("tfoot");
+                tbody.innerHTML = "";
+                pie.innerHTML = "<tr><td></td><td></td><td>Total</td><td align='right'>.00</td><td style='width:15px'></td></tr>"
+                total = 0;
+            });
+
+            const eliminarFila = () => {
+                Array.from(document.querySelectorAll("#tabla img")).forEach(element => {
+                    element.onclick = function () {
+                        let fila = element.closest("tr");
+                        let importeFila = Number(fila.children[3].textContent);
+                        total -= importeFila;
+                        fila.remove();
+                        document.getElementById("tfoot").innerHTML = "<tr><td></td><td></td><td>Total</td><td align='right'>" + total + ".00</td><td></td></tr>";
+                    };
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

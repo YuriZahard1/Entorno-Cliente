@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Exercici 4.3</title>
+<script type="text/javascript">
+
+    window.onload = () => {
+        document.getElementById("boton1").addEventListener("click", () => {
+            const question = prompt("Texto a añadir: ");
+            let lista = document.getElementById("list");
+            lista.innerHTML += "<li>" + question + "</li>";
+
+            /*
+            const question = prompt("Texto a añadir: ");
+            const element = document.createElement("li");
+
+            element.append(question);
+            list.appendChild(element);
+
+            const element2 = document.createElement("li");
+
+            element2.append(question);
+            list.append(element2);
+            */
+        });
+
+        document.getElementById("boton2").addEventListener("click", () => {
+            const question1 = prompt("¿En que posicion quieres añadir el texto? ");
+            const question2 = prompt("Texto a añadir: ");
+            const lista = document.getElementById("list");
+            
+            const lis = Array.from(document.querySelectorAll("li"));
+
+            const nuevoLi = document.createElement("li");
+            nuevoLi.textContent = question2;
+
+
+            if(lis[question1-1]){
+                lista.insertBefore(nuevoLi, lis[question1-1]);
+            } else {
+                alert("posición no válida, vuelva a añadir");
+            }
+
+
+        });
+
+        document.getElementById("boton3").addEventListener("click", () => {
+            const question1 = prompt("¿Que posición quieres borrar? ");
+            const lista = document.getElementById("list");
+            
+            const lis = Array.from(document.querySelectorAll("li"));
+
+            if(lis[question1-1]){
+                lista.removeChild(lis[question1-1]);
+            } else {
+                alert("posición no válida, vuelva a darle al boton");
+            }
+        });
+
+        document.getElementById("boton4").addEventListener("click", () => {
+            const question1 = prompt("¿En que posicion quieres añadir el texto? ");
+            const question2 = prompt("Texto a añadir: ");
+            const lista = document.getElementById("list");
+            
+            const lis = Array.from(document.querySelectorAll("li"));
+
+            const nuevoLi = document.createElement("li");
+            nuevoLi.textContent = question2;
+
+            if(lis[question1-1]){
+                lista.replaceChild(nuevoLi, lis[question1-1]);
+            } else {
+                alert("posición no válida, vuelva a añadir");
+            }
+        });
+
+        document.getElementById("boton5").addEventListener("click", () => {
+            let lista = document.getElementById("list");
+            lista.innerHTML = "";
+        });
+
+        document.getElementById("boton6").addEventListener("click", () => {
+            const question1 = prompt("¿de que posicion quieres clonar el texto? ");
+            const lista = document.getElementById("list");
+            const lis = Array.from(document.querySelectorAll("li"));
+
+            const clone = lis[question1-1].cloneNode(true);
+            lista.appendChild(clone);
+
+        });
+
+        document.getElementById("boton7").addEventListener("click", () => {
+            const question1 = prompt("¿de que posicion quieres clonar el texto? ");
+            const lista = document.getElementById("list");
+            const lis = Array.from(document.querySelectorAll("li"));
+
+            lista.appendChild(lis[question1-1]);
+            
+        });
+
+        Array.from(document.images).forEach(element => {
+            element.addEventListener("click", function() {
+                const lista = document.getElementById("list");
+                
+                lista.removeChild(this.parentNode);
+            })
+        })
+
+
+    }
+
+
+</script>
+</head>
+<body>
+<div>
+<ol id="list">
+<li>Lorem ipsum dolor sit amet<img src="basura.jpg" width="20" height="20"></li>
+<li>Consectetuer adipiscing elit<img src="basura.jpg" width="20" height="20"></li>
+<li>Sed mattis enim vitae orci<img src="basura.jpg" width="20" height="20"></li>
+<li>Phasellus libero<img src="basura.jpg" width="20" height="20"></li>
+<li>Maecenas nisl arcu<img src="basura.jpg" width="20" height="20"></li>
+</ol>
+</div>
+<input id="boton1" type="button" value="Afegir element ultima posici�">
+<input id="boton2" type="button" value="Afegir element en posici� x" >
+<input id="boton3" type="button" value="Eliminar element de la posici�" >
+<input id="boton4" type="button" value="Substituir element de la posici� x" >
+<input id="boton5" type="button" value="Buidar llista">
+<input id="boton6" type="button" value="Clonar elemento de la posición x">
+<input id="boton7" type="button" value="mover">
+</body>
+</html>

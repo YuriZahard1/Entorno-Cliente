@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de contactos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        input {
+            padding: 8px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        .borrar {
+            color: red;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 18px;
+        }
+    </style>
+    <script>
+        window.onload = () => {
+            const nombre = document.getElementById("nombre");
+            const email = document.getElementById("email");
+            const boton = document.getElementById("anadir");
+            const lista = document.getElementById("lista");
+
+            boton.addEventListener("click", () => {
+
+                if (nombre.value === "" || email.value === "") {
+                    alert("Rellena todos los campos");
+                } else {
+                    let fila = document.createElement("tr");
+
+                    fila.innerHTML = "<td><input type='checkbox'></td>" +
+                        "<td>" + nombre.value + " - " + email.value + "</td>" +
+                        "<td><button class='borrar'>X</button></td>";
+
+                    let checkbox = fila.querySelector("input[type='checkbox']");
+                    checkbox.addEventListener("change", () => {
+                        if (checkbox.checked) {
+                            fila.style.backgroundColor = "lightblue";
+                        } else {
+                            fila.style.backgroundColor = "";
+                        }
+                    });
+
+                    fila.querySelector(".borrar").addEventListener("click", () => {
+                        fila.remove();
+                    });
+
+                    lista.appendChild(fila);
+
+                    nombre.value = "";
+                    email.value = "";
+                }
+            });
+        };
+    </script>
+
+</head>
+
+<body>
+
+    <h2>Añadir contacto</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="email" id="email" placeholder="Correo electrónico">
+    <button id="anadir">Añadir</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Seleccionar</th>
+                <th>Nombre y correo</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+
+        <tbody id="lista">
+        </tbody>
+    </table>
+</body>
+
+</html>

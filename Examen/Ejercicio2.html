@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ejercicio 2</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <script>
+      window.onload = () => {
+        document.getElementById("Anyadir").addEventListener("click", () => {
+          let contenedor1 = document.getElementById("cont1");
+          let mensaje = document.getElementById("texto").value;
+          let opcion = document.createElement("option");
+          contenedor1.innerHTML += `<option>${mensaje}</option>`;
+        });
+        document.getElementById("boton2").addEventListener("click", () => {
+          let contenedor1 = document.getElementById("cont1");
+          let contenedor2 = document.getElementById("cont2");
+          contenedor2.appendChild(
+            contenedor1.options[contenedor1.selectedIndex],
+          );
+        });
+        document.getElementById("boton1").addEventListener("click", () => {
+          let contenedor1 = document.getElementById("cont1");
+          let contenedor2 = document.getElementById("cont2");
+          contenedor1.appendChild(
+            contenedor2.options[contenedor2.selectedIndex],
+          );
+        });
+        document.getElementById("eliminar").addEventListener("click", () => {
+          let contenedor1 = document.getElementById("cont1");
+          let selecionado = contenedor1.options[contenedor1.selectedIndex];
+          selecionado.remove();
+        });
+      };
+    </script>
+  </head>
+  <body>
+    <div id="contenedor1">
+      <p>CONTENEDOR 1 :</p>
+      <select
+        multiple="multiple"
+        id="cont1"
+        style="width: 200px; height: 300px"
+      ></select>
+      <p>
+        <input type="text" id="texto" /><input
+          type="button"
+          id="Anyadir"
+          value="Añadir"
+        />
+      </p>
+      <p><input type="button" id="eliminar" value="Eliminar" /></p>
+    </div>
+    <p>
+      <input type="button" id="boton1" value="<" /><input
+        type="button"
+        id="boton2"
+        value=">"
+      />
+    </p>
+    <div id="contenedor2">
+      <p>CONTENEDOR 2 :</p>
+      <select
+        multiple="multiple"
+        id="cont2"
+        style="width: 200px; height: 300px"
+      ></select>
+    </div>
+  </body>
+</html>

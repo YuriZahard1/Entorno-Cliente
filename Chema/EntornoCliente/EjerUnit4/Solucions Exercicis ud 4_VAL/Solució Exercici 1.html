@@ -1,0 +1,147 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <title>Solució Exercici 2</title>
+    <script type="text/javascript">
+
+    // Definición de la clase Cliente
+    
+    class Cliente {
+
+        #nombre;
+        #direccion;
+        #telefono;
+        #nif;
+
+        constructor(nombre, direccion, telefono, nif) {
+            this.#nombre = nombre;
+            this.#direccion = direccion;
+            this.#telefono = telefono;
+            this.#nif = nif;
+        }
+    }
+
+    class Empresa {
+
+        #nombre;
+        #direccion;
+        #telefono;
+        #nif;
+
+        constructor(nombre, direccion, telefono, nif) {
+            this.#nombre = nombre;
+            this.#direccion = direccion;
+            this.#telefono = telefono;
+            this.#nif = nif;
+        }
+    }
+
+    class Articulo {
+
+         #descripcion
+         #precio
+         #descuento
+
+        constructor(descripcion, precio, descuento=0) {
+            this.#descripcion = descripcion;
+            this.#precio = precio;
+            this.#descuento = descuento;
+        }
+
+        getPrecio = _ => this.#precio;
+        getDescuento = _ => this.#descuento;
+
+    }
+
+    // Definición de la clase Elemento
+    class Elemento {
+
+        #articulo
+        #cantidad
+        
+        constructor(articulo, cantidad) {
+            this.#articulo = articulo;
+            this.#cantidad = cantidad;
+        }
+
+        getCantidad = () => this.#cantidad;
+        getArticulo = () => this.#articulo;
+
+        setCantidad = value => this.cantidad = value;
+    }
+
+    // Definición de la clase Factura
+    class Factura {
+
+        #baseImponible=0;
+        #total=0;
+
+        #informacion;
+        #empresa;
+
+        #cliente;
+        #elementos;
+
+        getInformacion = () => this.#informacion;
+
+
+        setInformacion = value => this.#informacion = value;
+
+        constructor(cliente, elementos, empresa) {
+            this.#cliente = cliente;
+            this.#empresa = empresa;
+            this.#elementos = elementos;
+        }
+
+        // Métodos añadidos al prototype de la Factura
+        #calculaTotal = () => {
+            this.#elementos.forEach( (element) => {
+                this.#baseImponible += element.getCantidad() * element.getArticulo().getPrecio() * (1 - element.getArticulo().getDescuento());
+            })
+
+            this.#total = this.#baseImponible * this.#informacion.iva;
+        }
+
+        muestraTotal = () => {
+            this.#calculaTotal();
+            alert("TOTAL = " + this.#total + " euros");
+        }
+
+    };
+
+    // Creación de una factura
+
+    // Creación del Cliente
+    let elCliente = new Cliente("Cliente 1", "", "", "");
+
+    // Creacion de empresa
+    let laEmpresa = new Empresa("Nombre de la empresa","Direccion de la empresa","888888888","YYYYYYYYY")
+
+    // Creación de los articulos
+    let articulo1 = new Articulo("Articulo1", 5, 0.1);
+    let articulo2 = new Articulo("Articulo2", 15);
+    let articulo3 = new Articulo("Articulo3", 25);
+
+    // Crear el array de entradas de la factura
+    let losElementos = [
+        new Elemento(articulo1, 5),
+        new Elemento(articulo2, 10),
+        new Elemento(articulo3, 15) 
+    ];
+
+
+
+    // Creacion la factura
+    let laFactura = new Factura(elCliente, losElementos, laEmpresa);
+    
+    laFactura.setInformacion({
+        "iva" : 18,
+        "formaPago":"contado" });
+    
+    laFactura.muestraTotal();
+</script>
+</head>
+<body>
+</body>
+</html>

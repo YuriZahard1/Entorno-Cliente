@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript">
+        window.onload = () => {
+            let parrafos = document.querySelectorAll("p");
+            Array.from(parrafos).forEach((element) => {
+                console.log(element.innerHTML);
+            })
+
+            let parrafosClase1 = document.querySelectorAll("p.clase1");
+            Array.from(parrafos).forEach((element) => {
+                console.log(element.innerHTML);
+            })
+
+           
+            let boton = document.getElementById("boton1");
+            let div1 = document.getElementById("div1");
+
+            let parrafo = div1.firstElementChild;
+            let parrafoFinal = div1.lastElementChild;
+            let direccion = "abajo";
+
+            console.log(parrafo.innerHTML);
+
+            boton.addEventListener("click", () => {
+                if (direccion === "abajo") {
+                    parrafo = parrafo.nextElementSibling;
+                    console.log(parrafo.innerHTML);
+
+                    if (parrafo === parrafoFinal) {
+                        direccion = "arriba";
+                        }
+                }else {
+                    parrafo = parrafo.previousElementSibling; 
+                    console.log(parrafo.innerHTML);
+
+                    if (parrafo === div1.firstElementChild) {
+                        direccion = "abajo";
+                    }
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <div id="div1">
+        <p class="clase1">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 1</p>
+        <p class="clase1">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 2</p>
+        <p class="clase2">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 3</p>
+        <p class="clase1">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 4</p>
+        <p class="clase1">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 5</p>
+        <p class="clase2">Holaaaaaa ue tallslslssaldjaslkdjdflkasdj 6</p>
+    </div>
+    <input id="boton1" type="button" value="Haz click">
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practica</title>
+    <script type="text/javascript">
+      window.onload = function () {
+        let copiar = document
+          .getElementById("copiar")
+          .addEventListener("click", (e) => {
+            copia();
+          });
+        let mover = document
+          .getElementById("mover")
+          .addEventListener("click", (e) => {
+            mueve();
+          });
+        let vaciar = document
+          .getElementById("vaciar")
+          .addEventListener("click", (e) => {
+            vacia();
+          });
+      };
+      function copia() {
+        let selectProducto = document.getElementById("producto1");
+        let desplegable2 = document.getElementById("producto2");
+
+        // 1. Cogemos la etiqueta <option> seleccionada en producto1
+        let opcionSeleccionada =
+          selectProducto.options[selectProducto.selectedIndex];
+        let nombre = opcionSeleccionada.textContent;
+
+        // 2. Comprobamos si ya existe en producto2
+        let repite = Array.from(desplegable2.children).some(
+          (opt) => opt.textContent === nombre,
+        );
+
+        if (!repite && nombre.trim() !== "") {
+          // 3. Clonamos el <option> completo (con su texto y su value)
+          let newOption = opcionSeleccionada.cloneNode(true);
+          newOption.removeAttribute("selected");
+          desplegable2.appendChild(newOption);
+        } else {
+          alert(
+            "No puedes dejar el nombre del producto vacio o repetir productos",
+          );
+        }
+      }
+      function mueve() {
+        let selectProducto = document.getElementById("producto1");
+        let desplegable2 = document.getElementById("producto2");
+        const opcion = selectProducto.options[selectProducto.selectedIndex];
+        desplegable2.add(opcion);
+      }
+      function vacia() {
+        document.getElementById("producto2").innerHTML = "";
+      }
+    </script>
+  </head>
+  <body>
+    <select name="producto" id="producto1">
+      <option value="" selected="selected">Cosa 1</option>
+      <option value="">Cosa 2</option>
+      <option value="">Cosa 3</option>
+      <option value="">Cosa 4</option>
+      <option value="">Cosa 5</option>
+    </select>
+    <select name="producto" id="producto2">
+      <option value="" selected="selected">Para que se vea algo</option>
+    </select>
+    <br />
+    <button id="copiar" type="button">Copiar</button>
+    <button id="mover" type="button">Mover</button>
+    <button id="vaciar" type="button">Vaciar</button>
+  </body>
+</html>

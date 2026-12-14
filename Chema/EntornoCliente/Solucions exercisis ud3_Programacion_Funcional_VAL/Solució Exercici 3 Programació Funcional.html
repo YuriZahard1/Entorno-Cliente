@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Exercici 3.3</title>
+<script type="text/javascript">
+
+const comentarios = [
+  { id: 101, texto: 'Me encanta este post' },
+  { id: 102, texto: 'Le daría una bofetada al autor' },
+  { id: 103, texto: 'Buen contenido, gracias' }
+];
+
+const comentarioToxico = comentarios.find(c => c.texto.includes('bofetada'));
+const indiceToxico = comentarios.findIndex(c => c.texto.includes('bofetada'));
+
+console.log(comentarioToxico);
+console.log(indiceToxico);     
+
+ 
+
+</script>
+
+</head>
+<body>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<title>Exercici 3.4</title>
+<script type="text/javascript"> 
+
+    const cadena = prompt("Introduce un Texto que contenga paréntesis:");
+
+    let posicionParentesis1 = cadena.search(/\(/);
+    let posicionParentesis2 = cadena.search(/\)/);
+//    let posicionParentesis1 = cadena.indexOf('(');
+//    let posicionParentesis2 = cadena.indexOf(')');
+
+
+    document.write(cadena.substring(posicionParentesis1+1,posicionParentesis2))
+</script>
+	</head>
+	<body>
+	</body>
+</html>
